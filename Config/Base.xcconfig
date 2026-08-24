@@ -1,0 +1,39 @@
+// HerdrRemote 的建置設定。
+//
+// 這個檔案有進版控，裡面只有「無害的預設值」。你自己的主機名稱、使用者名稱與
+// Apple 簽章團隊請寫在 Config/Local.xcconfig（那個檔案被 .gitignore 擋掉，
+// 不會被 commit）——複製 Config/Local.example.xcconfig 開始。
+//
+// 檔案最後的 #include? 是關鍵：後面的賦值會覆蓋前面的，所以 Local.xcconfig
+// 裡的值一定蓋得過這裡的預設。問號代表「檔案不存在也不算錯」，這樣剛 clone
+// 下來還沒設定時仍然編得起來（只是連不上）。
+
+// 跑著 herdr 的那台 Mac。用 Tailscale 的話就是它的 MagicDNS 名稱。
+HERDR_HOST = herdr-host.example.ts.net
+
+// SSH 使用者名稱（那台 Mac 上的帳號）。
+HERDR_USERNAME = your-username
+
+// herdr 執行檔在那台 Mac 上的**絕對路徑**。
+//
+// 必須是絕對路徑：sshd 的非互動式 shell 不會載入你的 .zshrc／.bash_profile，
+// PATH 裡通常沒有 Homebrew 的目錄，寫成 `herdr` 會得到 command not found。
+// Homebrew（Apple Silicon）是 /opt/homebrew/bin/herdr，Intel 是 /usr/local/bin/herdr。
+// 在那台 Mac 上跑 `which herdr` 就知道。
+HERDR_BINARY_PATH = /opt/homebrew/bin/herdr
+
+// SSH 埠。
+HERDR_PORT = 22
+
+// 你的 Apple 簽章團隊 ID。
+//
+// 免費 Apple ID 也可以：Xcode → Settings → Accounts 登入之後，
+// 這個值在 Xcode 的 Signing & Capabilities 分頁看得到。
+// 留空的話模擬器仍然編得起來，只是不能裝到實體裝置。
+DEVELOPMENT_TEAM =
+
+// Bundle identifier 的前綴。**必須改成你自己的**——bundle id 在整個
+// Apple 生態系裡必須唯一，用別人的會註冊失敗。
+BUNDLE_ID_PREFIX = com.example
+
+#include? "Local.xcconfig"

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  這份 Info.plist 是手寫的（不是 Xcode 產生的），原因只有一個：
+	  最底下那四個 Herdr* 是自訂鍵，而 Xcode 的 GENERATE_INFOPLIST_FILE
+	  只會處理它自己認得的那份鍵清單 —— 自訂的 INFOPLIST_KEY_XXX
+	  「不會」被注入（實測過）。要把建置設定帶到執行期，就得走這條路。
+	  $(...) 由 Xcode 在建置時從 Config/*.xcconfig 代入。
+	-->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>解鎖用來連線 Herdr 的 SSH 金鑰</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+
+	<!-- 以下四個由 Config/Base.xcconfig（與你的 Config/Local.xcconfig）決定 -->
+	<key>HerdrHost</key>
+	<string>$(HERDR_HOST)</string>
+	<key>HerdrPort</key>
+	<string>$(HERDR_PORT)</string>
+	<key>HerdrUsername</key>
+	<string>$(HERDR_USERNAME)</string>
+	<key>HerdrBinaryPath</key>
+	<string>$(HERDR_BINARY_PATH)</string>
+</dict>
+</plist>

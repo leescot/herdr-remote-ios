@@ -1,0 +1,13 @@
+// 複製這個檔案成 Config/Local.xcconfig 再填入你自己的值。
+//
+//     cp Config/Local.example.xcconfig Config/Local.xcconfig
+//
+// Local.xcconfig 被 .gitignore 擋掉，不會進版控。
+// 只需要寫你要覆蓋的那幾行，沒寫到的會用 Config/Base.xcconfig 的預設值。
+
+HERDR_HOST = my-mac.tailnet-name.ts.net
+HERDR_USERNAME = alice
+HERDR_BINARY_PATH = /opt/homebrew/bin/herdr
+
+DEVELOPMENT_TEAM = ABCDE12345
+BUNDLE_ID_PREFIX = com.alice

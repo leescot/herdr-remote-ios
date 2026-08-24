@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Fastlane / CI
+fastlane/report.xml
+fastlane/screenshots/
+
+# 本機祕密（SSH 金鑰、主機設定、簽章憑證絕不進版控）
+*.pem
+*.key
+id_ed25519*
+Secrets.plist
+.env
+*.p12
+*.p8
+
+# XcodeGen 產生物（但保留 Package.resolved，用來鎖定傳遞相依版本，
+# 避免 exactVersion 只釘死直屬套件、傳遞相依卻自由浮動）
+HerdrRemote.xcodeproj/*
+!HerdrRemote.xcodeproj/project.xcworkspace/
+HerdrRemote.xcodeproj/project.xcworkspace/*
+!HerdrRemote.xcodeproj/project.xcworkspace/xcshareddata/
+HerdrRemote.xcodeproj/project.xcworkspace/xcshareddata/*
+!HerdrRemote.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+HerdrRemote.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
+!HerdrRemote.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+# 你自己的主機名稱、帳號與簽章團隊（複製 Config/Local.example.xcconfig）
+Config/Local.xcconfig
